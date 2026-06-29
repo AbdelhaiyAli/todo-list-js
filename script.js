@@ -1,0 +1,95 @@
+ let tasks = [
+    {
+        task: "Buy groceries today",
+        completed: false
+    
+    },
+    {
+        task: "Clean the house",
+        completed: false    
+    },
+    {
+        task: "Finish the project",
+        completed: false
+    },
+    {
+        task: "Read a book",    
+        completed: false
+    },
+ ]
+
+function addTask() {
+    let taskInput = document.querySelector('.task-input');
+    let taskText = taskInput.value.trim();
+
+    if (taskText) {
+        tasks.push({
+            task: taskText,
+            completed: false
+        });
+        taskInput.value = '';
+        displayTasks();
+    }
+}
+
+function displayTasks() {
+    let tasksContainer = document.getElementById('tasks-container');
+    tasksContainer.innerHTML = '';
+
+    tasks.forEach((task, index) => {
+        let task_box = document.createElement('div');
+        task_box.classList.add('task');
+        
+        let checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.classList.add('checkbox');
+        checkbox.checked = task.completed;
+
+        let taskText = document.createElement('span');
+        taskText.classList.add('task-text');
+        taskText.textContent = task.task;
+
+        task_box.appendChild(taskText);
+        task_box.appendChild(checkbox);
+        tasksContainer.appendChild(task_box);
+        
+        if (task.completed) {
+            task_box.classList.add('completed');
+        }
+
+        checkbox.addEventListener('change', function() {
+            tasks[index].completed = checkbox.checked;
+
+            if (checkbox.checked) {
+                task_box.classList.add('completed');
+            } else {
+                task_box.classList.remove('completed');
+            }
+        });
+
+    });
+}
+
+displayTasks();
+
+let addTaskBtn = document.getElementById('add-task-btn');
+addTaskBtn.addEventListener('click', addTask);
+
+let taskInput = document.querySelector('.task-input');
+taskInput.addEventListener('keypress', function(event) {
+    if (event.key === 'Enter') {
+        addTask();
+    }
+});
+
+
+checkbox.addEventListener('change', ( ) => {
+    tasks[index].completed = checkbox.checked;
+
+    taskText.classList.toggle('completed' );
+
+});
+
+        
+        
+
