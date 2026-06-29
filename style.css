@@ -97,11 +97,13 @@ body {
     place-content: center; 
     transition: all 0.2s ease;
 }
-.task .checkbox:checked{
+.task .checkbox:checked,
+.task .checkbox:hover {
     background-color: #007bff;
     border: 1.5px solid #ecc916;
 }
-.task .checkbox:checked::before {
+.task .checkbox:checked::before,
+.task .checkbox:hover::before {
     content: "✔";
     color: white;
     font-size: 14px;
@@ -112,4 +114,23 @@ body {
     text-decoration: line-through;
     color: #888;
 
+}
+.trash-can {
+    color: #888;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.trash-can:hover {
+    color: #ff0000;
+    transform: scale(1.15); 
+}
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.task:has(.checkbox:checked) .trash-can {
+    color: #ff0000;
 }

@@ -45,12 +45,20 @@ function displayTasks() {
         checkbox.classList.add('checkbox');
         checkbox.checked = task.completed;
 
+        let btn = document.createElement('button');
+        btn.classList.add('delete-btn');
+        
+        let trash_can = document.createElement('i');
+        trash_can.classList.add('fa-regular', 'fa-trash-can' , 'trash-can');
+
         let taskText = document.createElement('span');
         taskText.classList.add('task-text');
         taskText.textContent = task.task;
 
-        task_box.appendChild(taskText);
         task_box.appendChild(checkbox);
+        task_box.appendChild(taskText);
+        btn.appendChild(trash_can);
+        task_box.appendChild(btn);
         tasksContainer.appendChild(task_box);
         
         if (task.completed) {
@@ -59,12 +67,18 @@ function displayTasks() {
 
         checkbox.addEventListener('change', function() {
             tasks[index].completed = checkbox.checked;
+            taskText.classList.toggle('completed' );
 
             if (checkbox.checked) {
                 task_box.classList.add('completed');
             } else {
                 task_box.classList.remove('completed');
             }
+        });
+
+        btn.addEventListener('click', () => {
+            tasks.splice(index, 1);
+            displayTasks();
         });
 
     });
@@ -83,13 +97,10 @@ taskInput.addEventListener('keypress', function(event) {
 });
 
 
-checkbox.addEventListener('change', ( ) => {
-    tasks[index].completed = checkbox.checked;
 
-    taskText.classList.toggle('completed' );
 
-});
 
-        
+
+
         
 
