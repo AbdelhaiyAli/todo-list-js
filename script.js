@@ -1,22 +1,24 @@
- let tasks = [
-    {
-        task: "Buy groceries today",
-        completed: false
+//  let tasks = [
+//     {
+//         task: "Buy groceries today",
+//         completed: false
     
-    },
-    {
-        task: "Clean the house",
-        completed: false    
-    },
-    {
-        task: "Finish the project",
-        completed: false
-    },
-    {
-        task: "Read a book",    
-        completed: false
-    },
- ]
+//     },
+//     {
+//         task: "Clean the house",
+//         completed: false    
+//     },
+//     {
+//         task: "Finish the project",
+//         completed: false
+//     },
+//     {
+//         task: "Read a book",    
+//         completed: false
+//     },
+//  ]
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 function addTask() {
     let taskInput = document.querySelector('.task-input');
@@ -74,12 +76,16 @@ function displayTasks() {
             } else {
                 task_box.classList.remove('completed');
             }
+            localStorage.setItem('tasks', JSON.stringify(tasks));
         });
 
         btn.addEventListener('click', () => {
             tasks.splice(index, 1);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
             displayTasks();
         });
+
+        localStorage.setItem('tasks', JSON.stringify(tasks));
 
     });
 }
@@ -95,6 +101,8 @@ taskInput.addEventListener('keypress', function(event) {
         addTask();
     }
 });
+
+
 
 
 
